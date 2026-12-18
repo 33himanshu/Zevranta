@@ -11,8 +11,67 @@ export interface NavLink {
 export const NAV_LINKS: readonly NavLink[] = [
   { href: '#capabilities', label: 'Capabilities' },
   { href: '#operations', label: 'How It Works' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#faq', label: 'Readiness & FAQ' },
   { href: '/policy', label: 'Policy' },
+];
+
+export const MARQUEE_ITEMS: readonly string[] = [
+  'RLHF Preference Ranking',
+  'Model Response Evaluation',
+  'Supervised Fine-Tuning (SFT)',
+  'English & Hindi Audio ASR',
+  'Image & Video Grounding',
+  'Software & Code QA',
+  'Tamil, Bengali & Marathi',
+  'Rubric-Calibrated Audits',
+];
+
+export interface LiveEvalScenario {
+  id: string;
+  badge: string;
+  track: string;
+  prompt: string;
+  checks: readonly { label: string; status: 'Passed' | 'Calibrated' | 'Verified' }[];
+  languages: string;
+}
+
+export const LIVE_HERO_SCENARIOS: readonly LiveEvalScenario[] = [
+  {
+    id: 'rlhf',
+    badge: 'RLHF & Model Eval',
+    track: 'Preference Ranking · A/B',
+    prompt: 'Verify policy cutoff dates against source text without inventing unpublished updates.',
+    checks: [
+      { label: 'Source citation check', status: 'Verified' },
+      { label: 'Instruction constraints', status: 'Passed' },
+      { label: 'Tone & hallucination scan', status: 'Calibrated' },
+    ],
+    languages: 'English · Hindi',
+  },
+  {
+    id: 'asr',
+    badge: 'Speech & Multimodal',
+    track: 'Verbatim ASR · Time-Aligned',
+    prompt: 'Transcribe bilingual speaker turn at 00:42 with clean regional pronunciation tags.',
+    checks: [
+      { label: 'Speaker boundary sync', status: 'Verified' },
+      { label: 'Verbatim word match', status: 'Passed' },
+      { label: 'Audio clarity check', status: 'Calibrated' },
+    ],
+    languages: 'Hindi · Hinglish · Tamil',
+  },
+  {
+    id: 'code',
+    badge: 'Code & Technical QA',
+    track: 'Patch Review · Edge Cases',
+    prompt: 'Test cursor pagination patch against empty arrays and duplicate timestamps.',
+    checks: [
+      { label: 'Reproducible edge test', status: 'Verified' },
+      { label: 'Regression test run', status: 'Passed' },
+      { label: 'Root-cause rationale', status: 'Calibrated' },
+    ],
+    languages: 'Python · TypeScript · Java',
+  },
 ];
 
 export type TrackKey = 'eval' | 'annotation' | 'multimodal' | 'engineering';
@@ -83,35 +142,59 @@ export const WORK_TRACKS: readonly WorkTrack[] = [
   },
 ];
 
-export const CORE_CAPABILITIES: readonly { title: string; desc: string }[] = [
+export const CORE_CAPABILITIES: readonly { title: string; tag: string; desc: string }[] = [
   {
     title: 'AI Model Evaluation',
+    tag: 'Alignment',
     desc: 'Rubric-based response scoring, factuality verification, hallucination checks, and tone calibration.',
   },
   {
     title: 'RLHF & SFT Datasets',
+    tag: 'Training Data',
     desc: 'High-signal prompt writing, multi-turn preference comparisons, and clean reasoning traces.',
   },
   {
     title: 'Data Annotation & Labelling',
+    tag: 'Curation',
     desc: 'Entity extraction, intent tagging, taxonomy classification, and consistent dataset curation.',
   },
   {
     title: 'Image & Video Evaluation',
+    tag: 'Vision',
     desc: 'Frame-level visual verification, aesthetic/realism checks, and prompt-output alignment.',
   },
   {
     title: 'Audio & Transcription',
+    tag: 'Speech & ASR',
     desc: 'Clean speech collection, speaker labelling, and verbatim transcription across English and Indian languages.',
   },
   {
     title: 'QA & Benchmarking',
+    tag: 'Verification',
     desc: 'Structured test suites, edge-case probing, and human audits before model releases.',
   },
   {
     title: 'Software & Research Tasks',
-    desc: 'Code-generation validation, repository debugging checks, and technical research workflows.',
+    tag: 'Engineering',
+    desc: 'Code-generation validation, repository debugging checks, and structured technical research workflows.',
   },
+];
+
+export const PIPELINE_PULSE_ITEMS: readonly { id: string; stage: string; detail: string }[] = [
+  { id: 'p1', stage: 'Intake Screening', detail: 'Hardware, language fluency, and skill review' },
+  { id: 'p2', stage: 'Partner Onboarding', detail: 'Independent ID verification and payout setup' },
+  { id: 'p3', stage: 'Calibration Pilot', detail: 'Written rubric alignment on edge-case examples' },
+  { id: 'p4', stage: 'Production & QA', detail: 'Spot-checked batches and ongoing coordinator support' },
+];
+
+export const AUDIO_LANGUAGES: readonly string[] = [
+  'English',
+  'Hindi',
+  'Hinglish',
+  'Bengali',
+  'Tamil',
+  'Telugu',
+  'Marathi',
 ];
 
 export const WORKFLOW_STEPS: readonly { step: string; title: string; detail: string }[] = [
@@ -137,11 +220,11 @@ export const WORKFLOW_STEPS: readonly { step: string; title: string; detail: str
   },
 ];
 
-export const ELIGIBILITY_LIST: readonly string[] = [
-  '18+ years old with valid government ID',
-  'Access to a laptop or desktop computer',
-  'Stable home or studio internet connection',
-  'Personal bank account in your own name',
+export const ELIGIBILITY_LIST: readonly { id: string; label: string }[] = [
+  { id: 'age', label: '18+ years old with valid government ID' },
+  { id: 'device', label: 'Access to a laptop or desktop computer' },
+  { id: 'net', label: 'Stable home or studio internet connection' },
+  { id: 'bank', label: 'Personal bank account in your own name' },
 ];
 
 export const FAQ_ITEMS: readonly { q: string; a: string }[] = [
