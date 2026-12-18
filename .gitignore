@@ -1,5 +1,12 @@
 .DS_Store
 Thumbs.db
 .vercel/
+website/.vercel/
 node_modules/
+website/node_modules/
+.next/
+website/.next/
+website/out/
+next-env.d.ts
+*.tsbuildinfo
 *.log
