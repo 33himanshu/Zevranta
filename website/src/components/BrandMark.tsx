@@ -15,12 +15,12 @@ export function BrandMark({ size = 28 }: BrandMarkProps) {
       <rect width="32" height="32" rx="7" fill="#18181B" stroke="rgba(255,255,255,0.14)" />
       <path
         d="M8.5 10.5H23.5L13 21.5H23.5"
-        stroke="#FAFAFA"
+        stroke="#F4F4F5"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="22.5" cy="10.5" r="2" fill="#3B82F6" />
+      <circle cx="22.5" cy="10.5" r="2" fill="#34A87A" />
     </svg>
   );
 }
