@@ -1,43 +1,35 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { SITE_URL } from '@/data/zevranta';
 import './globals.css';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: ['400'],
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Zevranta Technologies — Human Intelligence & AI Data Operations',
+  title: 'Zevranta Technologies — AI Data & Evaluation Operations',
   description:
-    'Zevranta Technologies delivers AI model evaluation, RLHF & SFT training data, multimodal annotation, AI quality assurance, and research workflows.',
+    'Zevranta Technologies recruits, trains, and coordinates human contributors for AI model evaluation, RLHF datasets, multimodal annotation, speech transcription, and technical QA.',
   icons: {
     icon: '/assets/zevranta-mark.svg',
     apple: '/assets/zevranta-icon.png',
   },
   openGraph: {
-    title: 'Zevranta Technologies — Human Intelligence & AI Data Operations',
+    title: 'Zevranta Technologies — AI Data & Evaluation Operations',
     description:
-      'Powering AI model evaluation, RLHF & SFT training data, multimodal annotation, and quality assurance at scale.',
+      'Human contributors and structured QA operations for AI evaluation, RLHF data, speech transcription, and software research.',
     url: SITE_URL,
     siteName: 'Zevranta Technologies',
     images: [{ url: '/assets/zevranta-logo-horizontal.png' }],
@@ -45,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zevranta Technologies — Human Intelligence & AI Data Operations',
+    title: 'Zevranta Technologies — AI Data & Evaluation Operations',
     description:
-      'AI model evaluation, RLHF & SFT training data, multimodal labelling, and research operations.',
+      'Human contributors and structured QA operations for AI evaluation, RLHF, multimodal labelling, and technical review.',
     images: ['/assets/zevranta-logo-horizontal.png'],
   },
 };
@@ -58,10 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

@@ -9,234 +9,219 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: readonly NavLink[] = [
-  { href: '#capabilities', label: 'What We Do' },
-  { href: '#delivery', label: 'How We Deliver' },
-  { href: '#roadmap', label: "What We're Building" },
-  { href: '#contribute', label: 'Work With Us' },
+  { href: '#work', label: 'What We Do' },
+  { href: '#process', label: 'How It Works' },
+  { href: '#focus', label: 'Roadmap' },
+  { href: '#apply', label: 'Contributors' },
 ];
 
-export interface HeroMetric {
-  title: string;
-  subtitle: string;
+export type WorkstreamKey = 'llm' | 'eval' | 'media' | 'code';
+
+export interface WorkstreamSpec {
+  key: WorkstreamKey;
+  label: string;
+  heading: string;
+  summary: string;
+  rows: readonly { item: string; detail: string }[];
 }
 
-export const HERO_METRICS: readonly HeroMetric[] = [
-  { title: '7 Core Domains', subtitle: 'RLHF, Eval, Vision, Audio & Code' },
-  { title: 'Multimodal Scale', subtitle: 'Text, Image, Video & Multilingual ASR' },
-  { title: 'Benchmark QA', subtitle: 'Rubric-Calibrated Human Audits' },
-];
-
-export type DomainKey = 'rlhf' | 'eval' | 'multimodal' | 'research';
-
-export interface DomainInfo {
-  key: DomainKey;
-  tabLabel: string;
-  title: string;
-  desc: string;
-  tasks: readonly { name: string; tag: string }[];
-}
-
-export const DOMAIN_TABS: readonly DomainInfo[] = [
+export const WORKSTREAM_SPECS: readonly WorkstreamSpec[] = [
   {
-    key: 'rlhf',
-    tabLabel: 'RLHF & SFT',
-    title: 'RLHF & Supervised Fine-Tuning',
-    desc: 'Structured preference ranking, golden prompt authoring, and multi-turn trajectory verification.',
-    tasks: [
-      { name: 'Preference Ranking (A/B)', tag: 'Human Judge' },
-      { name: 'Golden Reasoning Traces', tag: 'SFT Data' },
-      { name: 'Policy & Safety Alignment', tag: 'Rubric QA' },
+    key: 'llm',
+    label: 'RLHF & SFT',
+    heading: 'Preference ranking & training sets',
+    summary:
+      'Trained contributors write clear reference prompts, rank side-by-side model answers, and flag factual or policy errors against written rubrics.',
+    rows: [
+      { item: 'Side-by-side comparisons', detail: 'Ranked judgments with short written rationales' },
+      { item: 'Supervised fine-tuning', detail: 'Original prompts and step-by-step reference answers' },
+      { item: 'Safety & tone checks', detail: 'Policy review before release candidates ship' },
     ],
   },
   {
     key: 'eval',
-    tabLabel: 'Model Eval',
-    title: 'AI Model Evaluation & Benchmarking',
-    desc: 'Rigorous factuality, instruction-following, and response quality scoring across model releases.',
-    tasks: [
-      { name: 'Factuality & Hallucination Audit', tag: 'Verification' },
-      { name: 'Multi-Criteria Rubric Grading', tag: 'Calibration' },
-      { name: 'Regression Benchmark Checks', tag: 'Pre-Release' },
+    label: 'Model Eval',
+    heading: 'Factuality & instruction checks',
+    summary:
+      'Human reviewers test whether model outputs actually follow constraints, cite accurate information, and hold up across updates.',
+    rows: [
+      { item: 'Factuality verification', detail: 'Claim checking against trusted primary sources' },
+      { item: 'Rubric-based grading', detail: 'Consistent scoring across accuracy and completeness' },
+      { item: 'Regression audits', detail: 'Comparing new checkpoints against baseline runs' },
     ],
   },
   {
-    key: 'multimodal',
-    tabLabel: 'Multimodal',
-    title: 'Vision, Audio & Multilingual Data',
-    desc: 'Image/video assessment alongside speech collection and verbatim transcription across languages.',
-    tasks: [
-      { name: 'Image & Video Prompt Alignment', tag: 'Multimodal' },
-      { name: 'Clean Audio & Verbatim ASR', tag: 'Hindi / English+' },
-      { name: 'Structured Entity Labelling', tag: 'Taxonomy' },
+    key: 'media',
+    label: 'Audio & Vision',
+    heading: 'Speech, image & video labelling',
+    summary:
+      'Language and multimodal specialists handle speech recording, verbatim transcription, visual grading, and structured tagging.',
+    rows: [
+      { item: 'Speech & transcription', detail: 'Clean recordings and time-aligned ASR in English & Indian languages' },
+      { item: 'Image & video checks', detail: 'Prompt alignment, visual defects, and frame review' },
+      { item: 'Dataset taxonomy', detail: 'Entity, intent, and category labelling at volume' },
     ],
   },
   {
-    key: 'research',
-    tabLabel: 'Research & QA',
-    title: 'Software & AI Research Workflows',
-    desc: 'Code review, technical reasoning validation, and QA workflows executed by vetted specialists.',
-    tasks: [
-      { name: 'Code Generation & Bug Checks', tag: 'Engineering' },
-      { name: 'Edge-Case Stress Testing', tag: 'AI QA' },
-      { name: 'Research Synthesis & Verification', tag: 'Analysis' },
+    key: 'code',
+    label: 'Code & QA',
+    heading: 'Technical & software review',
+    summary:
+      'Developers and analytical reviewers check code outputs, reproduce edge-case bugs, and document technical reasoning tasks.',
+    rows: [
+      { item: 'Code output review', detail: 'Checking correctness, edge cases, and readability' },
+      { item: 'Debugging tasks', detail: 'Validating fixes across real repository scenarios' },
+      { item: 'Research synthesis', detail: 'Structured verification on domain-heavy topics' },
     ],
   },
 ];
 
-export type CapabilityCategory = 'all' | 'alignment' | 'multimodal' | 'engineering';
+export type PracticeCategory = 'all' | 'text' | 'multimodal' | 'technical';
 
-export const CAPABILITY_FILTERS: readonly { key: CapabilityCategory; label: string }[] = [
-  { key: 'all', label: 'All Capabilities (7)' },
-  { key: 'alignment', label: 'LLM & Alignment' },
-  { key: 'multimodal', label: 'Vision & Audio' },
-  { key: 'engineering', label: 'QA & Research' },
+export const PRACTICE_FILTERS: readonly { key: PracticeCategory; label: string }[] = [
+  { key: 'all', label: 'All areas (7)' },
+  { key: 'text', label: 'Evaluation & RLHF' },
+  { key: 'multimodal', label: 'Vision & Speech' },
+  { key: 'technical', label: 'QA & Software' },
 ];
 
-export interface CapabilityItem {
+export interface PracticeArea {
   num: string;
-  tag: string;
-  category: Exclude<CapabilityCategory, 'all'>;
+  group: string;
+  category: Exclude<PracticeCategory, 'all'>;
   title: string;
   description: string;
-  wide?: boolean;
 }
 
-export const CAPABILITIES: readonly CapabilityItem[] = [
+export const PRACTICE_AREAS: readonly PracticeArea[] = [
   {
     num: '01',
-    tag: 'Alignment',
-    category: 'alignment',
+    group: 'Evaluation',
+    category: 'text',
     title: 'AI Model Evaluation & Response Assessment',
     description:
-      'Side-by-side response ranking, rubric-based accuracy scoring, hallucination detection, tone calibration, and safety verification for production LLMs.',
+      'Side-by-side response ranking, rubric scoring, hallucination checks, and safety review for language models.',
   },
   {
     num: '02',
-    tag: 'Training Data',
-    category: 'alignment',
-    title: 'RLHF & Supervised Fine-Tuning (SFT)',
+    group: 'Training Data',
+    category: 'text',
+    title: 'RLHF & Supervised Fine-Tuning',
     description:
-      'High-signal prompt creation, multi-turn preference comparisons, golden completions, and structured reasoning traces crafted by trained specialists.',
+      'Prompt authoring, multi-turn preference comparisons, golden completions, and clear reasoning traces.',
   },
   {
     num: '03',
-    tag: 'Curation',
-    category: 'alignment',
-    title: 'Data Annotation & Labelling',
+    group: 'Labelling',
+    category: 'text',
+    title: 'Data Annotation & Classification',
     description:
-      'Taxonomy classification, entity extraction, intent tagging, sentiment structuring, and domain-specific dataset preparation with strict consistency checks.',
+      'Entity extraction, intent tagging, sentiment labelling, and custom dataset cleanup checked for inter-reviewer agreement.',
   },
   {
     num: '04',
-    tag: 'Vision',
+    group: 'Vision',
     category: 'multimodal',
     title: 'Image & Video Evaluation',
     description:
-      'Frame-level visual verification, multimodal prompt-output grading, aesthetic/realism assessment, and visual grounding validation.',
+      'Frame-by-frame visual checks, prompt-to-output alignment grading, realism checks, and visual grounding.',
   },
   {
     num: '05',
-    tag: 'Speech & ASR',
+    group: 'Speech & ASR',
     category: 'multimodal',
     title: 'Audio Recording & Transcription',
     description:
-      'Clean speech collection, verbatim and time-aligned transcription, speaker labelling, and multilingual evaluation across English and Indian languages.',
+      'Clean voice collection, verbatim and time-stamped transcription, speaker labelling, and multilingual checks across English and Indian languages.',
   },
   {
     num: '06',
-    tag: 'Verification',
-    category: 'engineering',
+    group: 'Quality',
+    category: 'technical',
     title: 'AI Quality Assurance & Benchmarking',
     description:
-      'Structured test suites, edge-case probing, regression audits, and human-verified benchmark scoring before model releases.',
+      'Structured test cases, edge-case probing, and human benchmark audits before model launches.',
   },
   {
     num: '07',
-    tag: 'Technical',
-    category: 'engineering',
-    title: 'Software & AI-Related Research Tasks',
+    group: 'Engineering',
+    category: 'technical',
+    title: 'Software & Technical Research Tasks',
     description:
-      'Code-generation review, repository-level debugging validation, technical documentation analysis, and structured research workflows executed by vetted technical contributors.',
-    wide: true,
+      'Code review, debugging validation, technical writing checks, and domain research handled by vetted engineers.',
   },
 ];
 
-export const DELIVERY_STEPS: readonly { index: string; title: string; description: string }[] = [
+export const PROCESS_STAGES: readonly { step: string; title: string; copy: string }[] = [
   {
-    index: '01',
-    title: 'Rubric & Taxonomy Design',
-    description:
-      'Translate model objectives into crisp annotation schemas, edge-case rules, and measurable grading criteria.',
+    step: 'Step 1',
+    title: 'Clear task guidelines',
+    copy: 'Every project starts with written rules, edge-case examples, and concrete pass/fail rubrics.',
   },
   {
-    index: '02',
-    title: 'Specialist Matching',
-    description:
-      'Assemble domain-aligned contributors across language, analytical research, multimodal, and software workflows.',
+    step: 'Step 2',
+    title: 'Candidate screening',
+    copy: 'We review language fluency, domain fit, computer setup, and availability before onboarding.',
   },
   {
-    index: '03',
-    title: 'Calibration & Pilot Runs',
-    description:
-      'Run baseline calibration tasks and consensus checks before scaling full production annotation queues.',
+    step: 'Step 3',
+    title: 'Guided onboarding',
+    copy: 'Contributors complete platform registration, independent ID verification, and qualification tests.',
   },
   {
-    index: '04',
-    title: 'Human-in-the-Loop Execution',
-    description:
-      'Continuous production delivery across preference ranking, SFT authoring, transcription, and model stress-testing.',
+    step: 'Step 4',
+    title: 'Pilot & calibration',
+    copy: 'Small test batches align reviewers on edge cases before full task volume begins.',
   },
   {
-    index: '05',
-    title: 'Multi-Layer Quality Audits',
-    description:
-      'Inter-annotator agreement checks, golden-set spot audits, and real-time feedback loops to maintain precision.',
+    step: 'Step 5',
+    title: 'Spot audits & review',
+    copy: 'Ongoing agreement checks and targeted feedback keep error rates low across active batches.',
   },
   {
-    index: '06',
-    title: 'Scalable Capacity',
-    description:
-      'Expand seamlessly across new project waves, languages, and specialized AI benchmarks as client needs grow.',
+    step: 'Step 6',
+    title: 'Flexible scaling',
+    copy: 'Add capacity across new languages, technical specialties, or multimodal queues as demand shifts.',
   },
 ];
 
-export const ROADMAP_PHASES: readonly {
-  badge: string;
+export const EXPANSION_COLUMNS: readonly {
+  stage: string;
   title: string;
-  bullets: readonly string[];
+  points: readonly string[];
 }[] = [
   {
-    badge: 'Phase 1 · Active',
-    title: 'Multi-Platform Evaluation Hubs',
-    bullets: [
-      'Dedicated human evaluation pods for leading AI platforms',
-      'Structured RLHF preference & SFT dataset pipelines',
-      'Fast-turnaround AI QA & release benchmarking',
+    stage: 'Current Focus',
+    title: 'Multi-platform contributor cohorts',
+    points: [
+      'Onboarding qualified evaluators onto active AI data platforms',
+      'Running RLHF ranking, SFT writing, and benchmark QA workflows',
+      'Helping new contributors clear qualification assessments cleanly',
     ],
   },
   {
-    badge: 'Phase 2 · Scaling',
-    title: 'Multilingual & Domain Verticals',
-    bullets: [
-      'Indic & global language ASR, speech, and text evaluation',
-      'Specialized STEM, software engineering, and code-review cohorts',
-      'Multimodal image and video reasoning benchmarks',
+    stage: 'Growing Next',
+    title: 'Regional languages & technical pods',
+    points: [
+      'Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi, and English audio/text teams',
+      'Focused cohorts for STEM graduates and working software developers',
+      'Dedicated image and video review groups',
     ],
   },
   {
-    badge: 'Phase 3 · Long-Term',
-    title: 'Direct AI Lab & Enterprise Partnerships',
-    bullets: [
-      'Custom evaluation harnesses tailored to client model stacks',
-      'Long-term managed workforce capacity across multiple projects',
-      'Continuous domain-expert red-teaming and alignment audits',
+    stage: 'Long Term',
+    title: 'Direct client & lab operations',
+    points: [
+      'Managed evaluation teams tailored to specific model stacks',
+      'Consistent workstreams spanning multiple client releases',
+      'Ongoing domain red-teaming and reliability audits',
     ],
   },
 ];
 
-export const CONTRIBUTE_PILLS: readonly { title: string; subtitle: string }[] = [
-  { title: 'Evaluation & RLHF', subtitle: 'Response ranking, rubric grading & SFT' },
-  { title: 'Multimodal & Audio', subtitle: 'Image, video & multilingual transcription' },
-  { title: 'Code & Research', subtitle: 'Software verification & AI benchmarking' },
-  { title: 'Quick Registration', subtitle: '3 short sections + optional PDF resume' },
+export const CONTRIBUTOR_CHECKS: readonly { label: string; value: string }[] = [
+  { label: 'Age & ID', value: '18+ with valid government ID' },
+  { label: 'Hardware', value: 'Laptop or desktop + stable internet' },
+  { label: 'Payouts', value: 'Personal bank account in your name' },
+  { label: 'Registration', value: '3 short sections + optional PDF resume' },
 ];

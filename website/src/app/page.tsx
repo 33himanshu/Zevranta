@@ -1,14 +1,13 @@
 import { BrandMark } from '@/components/BrandMark';
-import { CapabilitiesSection } from '@/components/CapabilitiesSection';
-import { CapabilityMatrix } from '@/components/CapabilityMatrix';
+import { PracticeList } from '@/components/PracticeList';
 import { SiteHeader } from '@/components/SiteHeader';
+import { WorkstreamPreview } from '@/components/WorkstreamPreview';
 import {
-  CONTRIBUTE_PILLS,
-  DELIVERY_STEPS,
+  CONTRIBUTOR_CHECKS,
+  EXPANSION_COLUMNS,
   FORM_URL,
-  HERO_METRICS,
   NAV_LINKS,
-  ROADMAP_PHASES,
+  PROCESS_STAGES,
 } from '@/data/zevranta';
 
 export default function HomePage() {
@@ -18,136 +17,140 @@ export default function HomePage() {
 
       <main>
         {/* Hero */}
-        <section className="hero-blueprint border-b border-slate-200 py-[4.5rem]">
-          <div className="mx-auto grid w-[min(1160px,calc(100%-2.5rem))] grid-cols-1 items-start gap-10 lg:grid-cols-[1.15fr_0.95fr]">
+        <section className="border-b border-[#E5E2DC] py-16 sm:py-22">
+          <div className="mx-auto grid w-[min(1140px,calc(100%-2.5rem))] grid-cols-1 items-start gap-12 lg:grid-cols-[1.12fr_0.92fr] lg:gap-14">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-[0.72rem] font-medium tracking-[0.06em] text-slate-600 shadow-xs sm:rounded-full">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-600 shadow-[0_0_0_3px_rgba(5,150,105,0.16)]" />
-                <span>AI DATA EVALUATION, ANNOTATION &amp; RESEARCH OPERATIONS</span>
-              </div>
-
-              <h1 className="mt-5 mb-4 text-[clamp(2.35rem,4.4vw,3.6rem)] font-extrabold leading-[1.07] tracking-[-0.03em] text-[#0b1120]">
-                Precision human intelligence for{' '}
-                <em className="font-serif font-normal italic text-blue-700">reliable</em> AI systems.
-              </h1>
-
-              <p className="mb-7 max-w-[56ch] text-[1.08rem] text-slate-600">
-                <strong className="font-bold text-[#0b1120]">Zevranta Technologies</strong> partners
-                with AI platforms, model developers, and technology enterprises to power human model
-                evaluation, RLHF &amp; SFT data creation, multimodal labelling, and AI benchmarking at
-                scale.
+              <p className="text-[0.82rem] font-semibold tracking-wide text-[#575B62]">
+                Zevranta Technologies · AI Data &amp; Evaluation Workforce
               </p>
 
-              <div className="mb-9 flex flex-wrap gap-3.5">
-                <a
-                  href="#capabilities"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0b1120] px-5 py-3.5 text-[0.96rem] font-semibold text-white whitespace-nowrap transition-colors hover:bg-blue-700"
-                >
-                  Explore What We Do
-                  <span aria-hidden="true">→</span>
-                </a>
+              <h1 className="mt-4 text-[clamp(2.2rem,4.2vw,3.35rem)] font-bold leading-[1.09] tracking-[-0.03em] text-[#141518]">
+                Human teams for AI evaluation, annotation, and quality assurance.
+              </h1>
+
+              <p className="mt-5 max-w-[54ch] text-[1.05rem] leading-relaxed text-[#575B62]">
+                We recruit, screen, and support contributors working across model grading, RLHF &amp;
+                SFT datasets, image and audio review, and software QA—helping AI teams get clean,
+                consistent human judgment without operational overhead.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3.5 text-[0.96rem] font-semibold text-[#0b1120] whitespace-nowrap transition-colors hover:border-[#0b1120]"
+                  className="inline-flex items-center justify-center rounded-md bg-[#141518] px-5 py-3 text-[0.94rem] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#1D4ED8]"
                 >
-                  Join Contributor Network
+                  Join Contributor Network →
+                </a>
+                <a
+                  href="#work"
+                  className="inline-flex items-center justify-center rounded-md border border-[#DCD8CF] bg-white px-5 py-3 text-[0.94rem] font-semibold text-[#141518] whitespace-nowrap transition-colors hover:border-[#141518]"
+                >
+                  See What We Do
                 </a>
               </div>
 
-              <dl className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-5 sm:grid-cols-3">
-                {HERO_METRICS.map((metric) => (
-                  <div key={metric.title}>
-                    <dt className="text-[0.95rem] font-bold text-[#0b1120]">{metric.title}</dt>
-                    <dd className="mt-1 text-[0.84rem] text-slate-500">{metric.subtitle}</dd>
-                  </div>
-                ))}
+              <dl className="mt-12 grid grid-cols-1 gap-6 border-t border-[#E5E2DC] pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#E5E2DC]">
+                <div className="sm:pr-6">
+                  <dt className="text-[0.92rem] font-semibold text-[#141518]">7 Work Areas</dt>
+                  <dd className="mt-1 text-[0.84rem] text-[#575B62]">
+                    RLHF, eval, audio, vision &amp; code
+                  </dd>
+                </div>
+                <div className="sm:px-6">
+                  <dt className="text-[0.92rem] font-semibold text-[#141518]">Multilingual</dt>
+                  <dd className="mt-1 text-[0.84rem] text-[#575B62]">
+                    English, Hindi &amp; regional languages
+                  </dd>
+                </div>
+                <div className="sm:pl-6">
+                  <dt className="text-[0.92rem] font-semibold text-[#141518]">Guided Onboarding</dt>
+                  <dd className="mt-1 text-[0.84rem] text-[#575B62]">
+                    Clear SOPs &amp; qualification prep
+                  </dd>
+                </div>
               </dl>
             </div>
 
-            <CapabilityMatrix />
+            <WorkstreamPreview />
           </div>
         </section>
 
-        {/* What We Do / Capabilities */}
-        <CapabilitiesSection />
+        {/* What We Do */}
+        <PracticeList />
 
-        {/* How We Deliver (Dark Contrast Section) */}
-        <section className="bg-[#0b1120] py-[4.75rem] text-slate-50" id="delivery">
-          <div className="mx-auto w-[min(1160px,calc(100%-2.5rem))]">
-            <div className="mb-9 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        {/* How It Works */}
+        <section className="border-y border-[#E5E2DC] bg-[#F2EFE9] py-20 sm:py-24" id="process">
+          <div className="mx-auto w-[min(1140px,calc(100%-2.5rem))]">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
-                <span className="inline-block font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-blue-400">
-                  02 // HOW WE DELIVER
-                </span>
-                <h2 className="mt-2 max-w-[22ch] text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-white">
-                  Structured execution built for accuracy at scale.
+                <p className="text-[0.82rem] font-semibold tracking-wide text-[#1D4ED8] uppercase">
+                  How it works
+                </p>
+                <h2 className="mt-2.5 max-w-[24ch] text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#141518]">
+                  A practical workflow from screening to steady delivery.
                 </h2>
               </div>
-              <p className="max-w-[46ch] text-[0.98rem] text-slate-400">
-                From rubric alignment to multi-pass quality audits, our workflow turns complex AI
-                evaluation requirements into repeatable, measurable output.
+              <p className="max-w-[46ch] text-[0.96rem] leading-relaxed text-[#575B62]">
+                Contributors keep full ownership of their platform accounts and identity checks while
+                we help them navigate requirements and quality standards.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {DELIVERY_STEPS.map((step) => (
-                <div
-                  key={step.index}
-                  className="rounded-[14px] border border-white/12 bg-[#131c31] p-6"
-                >
-                  <span className="mb-2.5 inline-block font-mono text-[0.78rem] font-semibold text-emerald-400">
-                    {step.index}
+            <div className="mt-11 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[#DFDBD2] bg-[#DFDBD2] md:grid-cols-2 lg:grid-cols-3">
+              {PROCESS_STAGES.map((stage) => (
+                <div key={stage.step} className="bg-[#FAF9F6] p-7">
+                  <span className="font-mono text-[0.76rem] font-medium text-[#1D4ED8]">
+                    {stage.step}
                   </span>
-                  <h3 className="mb-2 text-[1.02rem] font-bold text-white">{step.title}</h3>
-                  <p className="text-[0.9rem] text-slate-300">{step.description}</p>
+                  <h3 className="mt-2 text-[1.04rem] font-semibold text-[#141518]">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-2 text-[0.92rem] leading-relaxed text-[#575B62]">{stage.copy}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* What We Are Building / Roadmap */}
-        <section className="py-[4.75rem]" id="roadmap">
-          <div className="mx-auto w-[min(1160px,calc(100%-2.5rem))]">
-            <div className="mb-9 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <span className="inline-block font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-blue-700">
-                  03 // WHAT WE&apos;RE BUILDING
-                </span>
-                <h2 className="mt-2 max-w-[22ch] text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#0b1120]">
-                  Our roadmap for next-generation AI data operations.
-                </h2>
-              </div>
-              <p className="max-w-[46ch] text-[0.98rem] text-slate-600">
-                Zevranta Technologies is expanding from core evaluation services into specialized,
-                scalable infrastructure for AI platforms and enterprise model teams.
+        {/* Roadmap */}
+        <section className="py-20 sm:py-24" id="focus">
+          <div className="mx-auto w-[min(1140px,calc(100%-2.5rem))]">
+            <div className="max-w-[60ch]">
+              <p className="text-[0.82rem] font-semibold tracking-wide text-[#1D4ED8] uppercase">
+                Where we&apos;re headed
+              </p>
+              <h2 className="mt-2.5 text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#141518]">
+                Building reliable capacity step by step.
+              </h2>
+              <p className="mt-3 text-[0.96rem] leading-relaxed text-[#575B62]">
+                We&apos;re starting with focused platform contributor groups and expanding into
+                regional languages and specialized engineering reviews.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {ROADMAP_PHASES.map((phase) => (
+            <div className="mt-12 grid grid-cols-1 divide-y divide-[#E5E2DC] border-t border-[#E5E2DC] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+              {EXPANSION_COLUMNS.map((col, idx) => (
                 <div
-                  key={phase.badge}
-                  className="rounded-[14px] border border-slate-200 bg-white p-6"
+                  key={col.stage}
+                  className={`py-8 lg:py-2 ${
+                    idx === 0 ? 'lg:pr-8' : idx === 1 ? 'lg:px-8' : 'lg:pl-8'
+                  }`}
                 >
-                  <span className="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-[0.72rem] text-blue-700">
-                    {phase.badge}
+                  <span className="font-mono text-[0.76rem] font-medium text-[#6A6E75]">
+                    {col.stage}
                   </span>
-                  <h3 className="mt-3 mb-4 text-[1.08rem] font-bold text-[#0b1120]">
-                    {phase.title}
+                  <h3 className="mt-2 text-[1.12rem] font-semibold text-[#141518]">
+                    {col.title}
                   </h3>
-                  <ul className="grid gap-2.5 text-[0.91rem] text-slate-600">
-                    {phase.bullets.map((bullet) => (
-                      <li key={bullet} className="relative pl-5">
-                        <span
-                          aria-hidden="true"
-                          className="absolute left-0 font-bold text-emerald-600"
-                        >
-                          ✓
+                  <ul className="mt-4 grid gap-3 text-[0.92rem] leading-relaxed text-[#575B62]">
+                    {col.points.map((point) => (
+                      <li key={point} className="flex gap-2.5">
+                        <span aria-hidden="true" className="text-[#9CA0A8]">
+                          —
                         </span>
-                        {bullet}
+                        <span>{point}</span>
                       </li>
                     ))}
                   </ul>
@@ -157,84 +160,75 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contributor Network CTA */}
-        <section className="border-t border-slate-200 bg-slate-100 py-[4.75rem]" id="contribute">
-          <div className="mx-auto grid w-[min(1160px,calc(100%-2.5rem))] grid-cols-1 items-center gap-9 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <span className="inline-block font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-blue-700">
-                04 // WORK WITH US
-              </span>
-              <h2 className="mt-2 mb-3.5 text-[clamp(1.75rem,3vw,2.3rem)] font-bold leading-[1.15] text-[#0b1120]">
-                Interested in contributing to upcoming AI projects?
-              </h2>
-              <p className="mb-6 text-slate-600">
-                We are building a reliable network of evaluators, annotators, linguists, researchers,
-                and software specialists. Submit your profile to be considered as new projects open.
-              </p>
+        {/* Contributor Registration */}
+        <section className="pb-20 sm:pb-24" id="apply">
+          <div className="mx-auto w-[min(1140px,calc(100%-2.5rem))]">
+            <div className="grid grid-cols-1 gap-10 rounded-2xl bg-[#141518] p-8 text-[#FAF9F6] sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div>
+                <p className="text-[0.82rem] font-semibold tracking-wide text-[#93C5FD] uppercase">
+                  Work with us
+                </p>
+                <h2 className="mt-2.5 text-[clamp(1.7rem,3vw,2.25rem)] font-bold leading-[1.15] tracking-[-0.025em] text-white">
+                  Interested in joining our contributor network?
+                </h2>
+                <p className="mt-3.5 max-w-[50ch] text-[0.96rem] leading-relaxed text-[#B6BAC2]">
+                  If you&apos;re careful with instructions and comfortable reviewing text, audio,
+                  images, or code from home, fill out our quick registration form.
+                </p>
 
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {CONTRIBUTE_PILLS.map((pill) => (
-                  <div
-                    key={pill.title}
-                    className="rounded-lg border border-slate-200 bg-white px-4 py-3.5"
-                  >
-                    <strong className="block text-[0.86rem] font-bold text-[#0b1120]">
-                      {pill.title}
-                    </strong>
-                    <span className="text-[0.84rem] text-slate-500">{pill.subtitle}</span>
-                  </div>
-                ))}
+                <dl className="mt-7 divide-y divide-white/12 border-t border-white/12">
+                  {CONTRIBUTOR_CHECKS.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex flex-col justify-between gap-1 py-3 text-[0.9rem] sm:flex-row sm:items-baseline"
+                    >
+                      <dt className="font-medium text-[#9CA0A8]">{item.label}</dt>
+                      <dd className="font-medium text-white">{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </div>
 
-            <div className="rounded-[20px] border border-slate-200 bg-white p-7 shadow-[0_12px_30px_-12px_rgba(11,17,32,0.12)]">
-              <span className="inline-block font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-blue-700">
-                CANDIDATE INTAKE
-              </span>
-              <h3 className="mt-2 mb-2.5 text-[1.3rem] font-bold text-[#0b1120]">
-                Register Your Interest
-              </h3>
-              <p className="mb-5 text-[0.93rem] text-slate-600">
-                Share your background, skills, language proficiency, and daily availability via our
-                registration form.
-              </p>
-              <a
-                href={FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-lg bg-[#0b1120] px-5 py-3.5 text-[0.96rem] font-semibold text-white transition-colors hover:bg-blue-700"
-              >
-                Open Registration Form →
-              </a>
-              <p className="mt-4 text-center text-[0.82rem] text-slate-500">
-                Profiles are reviewed on a rolling basis as relevant AI projects open.
-              </p>
+              <div className="rounded-xl border border-white/14 bg-[#1D1F24] p-7">
+                <h3 className="text-[1.22rem] font-semibold text-white">
+                  Candidate Registration Form
+                </h3>
+                <p className="mt-2 text-[0.92rem] leading-relaxed text-[#B6BAC2]">
+                  Share your city, languages, skills, daily hours, and an optional PDF resume.
+                  Shortlisted profiles are contacted on WhatsApp or email as projects open.
+                </p>
+                <a
+                  href={FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-white px-5 py-3 text-[0.94rem] font-semibold text-[#141518] transition-colors hover:bg-[#DBEAFE]"
+                >
+                  Open Registration Form →
+                </a>
+                <p className="mt-3.5 text-center text-[0.8rem] text-[#8D929A]">
+                  No fees required. Applications are reviewed on a rolling basis.
+                </p>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-[#0b1120] pt-12 pb-8 text-slate-300">
-        <div className="mx-auto flex w-[min(1160px,calc(100%-2.5rem))] flex-col items-start justify-between gap-8 border-b border-white/12 pb-8 md:flex-row">
-          <div>
-            <div className="inline-flex items-center gap-2.5">
-              <BrandMark size={28} variant="dark" />
-              <span className="text-[1.05rem] font-extrabold tracking-[-0.02em] text-white">
-                Zevranta Technologies
-              </span>
-            </div>
-            <p className="mt-3 max-w-[42ch] text-[0.88rem] text-slate-400">
-              Human-in-the-loop AI evaluation, data annotation, multimodal assessment, and research
-              operations.
-            </p>
+      <footer className="border-t border-[#E5E2DC] bg-[#FAF9F6] py-10 text-[#575B62]">
+        <div className="mx-auto flex w-[min(1140px,calc(100%-2.5rem))] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div className="inline-flex items-center gap-2.5">
+            <BrandMark size={24} variant="light" />
+            <span className="text-[0.94rem] font-semibold text-[#141518]">
+              Zevranta Technologies
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-[0.9rem]">
+          <div className="flex flex-wrap items-center gap-6 text-[0.88rem]">
             {NAV_LINKS.slice(0, 3).map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="transition-colors hover:text-white"
+                className="transition-colors hover:text-[#141518]"
               >
                 {link.label}
               </a>
@@ -243,16 +237,16 @@ export default function HomePage() {
               href={FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-white"
+              className="transition-colors hover:text-[#141518]"
             >
-              Join Network
+              Apply
             </a>
           </div>
         </div>
 
-        <div className="mx-auto flex w-[min(1160px,calc(100%-2.5rem))] flex-wrap justify-between gap-4 pt-5 text-[0.82rem] text-slate-500">
-          <span>© 2026 Zevranta Technologies. All rights reserved.</span>
-          <span>AI Data Evaluation, Annotation &amp; Research Operations</span>
+        <div className="mx-auto mt-6 flex w-[min(1140px,calc(100%-2.5rem))] flex-wrap justify-between gap-3 border-t border-[#EAE7E0] pt-5 text-[0.8rem] text-[#7A7E85]">
+          <span>© 2026 Zevranta Technologies.</span>
+          <span>AI Data Evaluation, Annotation &amp; Quality Assurance</span>
         </div>
       </footer>
     </>
