@@ -19,28 +19,28 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Zevranta Technologies — Human Intelligence & AI Data Operations',
+  title: 'Zevranta Technologies — AI Data Evaluation & Contributor Network',
   description:
-    'Zevranta Technologies recruits, trains, and coordinates contributor teams for AI model evaluation, RLHF datasets, multimodal annotation, speech transcription, and software QA.',
+    'Zevranta Technologies recruits, screens, and trains contributor teams across India for AI model evaluation, RLHF datasets, multilingual speech ASR, visual annotation, and software QA.',
   icons: {
     icon: '/assets/zevranta-mark.svg',
     apple: '/assets/zevranta-icon.png',
   },
   openGraph: {
-    title: 'Zevranta Technologies — Human Intelligence & AI Data Operations',
+    title: 'Zevranta Technologies — AI Data Evaluation & Contributor Network',
     description:
-      'Contributor teams for AI model evaluation, RLHF data, speech transcription, image review, and software QA.',
+      'Human evaluation, RLHF datasets, speech transcription, and technical QA built in India.',
     url: SITE_URL,
     siteName: 'Zevranta Technologies',
-    images: [{ url: '/images/hero-studio.jpg' }],
+    images: [{ url: '/images/workflow-desk.jpg' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zevranta Technologies — Human Intelligence & AI Data Operations',
+    title: 'Zevranta Technologies — AI Data Evaluation & Contributor Network',
     description:
-      'Contributor teams for AI model evaluation, RLHF data, speech transcription, image review, and software QA.',
-    images: ['/images/hero-studio.jpg'],
+      'Human evaluation, RLHF datasets, speech transcription, and technical QA built in India.',
+    images: ['/images/workflow-desk.jpg'],
   },
 };
 
@@ -54,7 +54,7 @@ export default function RootLayout({
       <body className="min-h-[100dvh] font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-blue-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

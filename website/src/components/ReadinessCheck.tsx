@@ -19,23 +19,22 @@ export function ReadinessCheck() {
   const allReady = count === total;
 
   return (
-    <div className="mt-8 rounded-2xl border border-white/12 bg-[#0E1118] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+    <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.08)]">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-[0.94rem] font-semibold text-zinc-100">
-          Interactive Eligibility Check
+        <h3 className="text-[0.96rem] font-semibold text-slate-950">
+          Quick Eligibility Self-Check
         </h3>
-        <span className="font-mono text-[0.74rem] tabular-nums text-blue-300">
+        <span className="font-mono text-[0.76rem] font-medium tabular-nums text-blue-600">
           {count} / {total} checked
         </span>
       </div>
 
-      {/* Smooth animated progress bar */}
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
         <motion.div
           animate={{ scaleX: count / total }}
-          transition={{ type: 'spring', stiffness: 160, damping: 24 }}
+          transition={{ type: 'spring', stiffness: 180, damping: 24 }}
           style={{ transformOrigin: 'left' }}
-          className="h-full bg-gradient-to-r from-blue-500 to-emerald-400"
+          className="h-full bg-gradient-to-r from-blue-600 to-emerald-500"
         />
       </div>
 
@@ -50,15 +49,15 @@ export function ReadinessCheck() {
                 onClick={() => toggleItem(item.id)}
                 className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[0.86rem] transition-all active:scale-[0.99] ${
                   isChecked
-                    ? 'border-emerald-400/40 bg-emerald-500/[0.08] text-zinc-100'
-                    : 'border-white/10 bg-[#07080D]/80 text-zinc-300 hover:border-white/25'
+                    ? 'border-emerald-300 bg-emerald-50 text-slate-950'
+                    : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300'
                 }`}
               >
                 <span
                   className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                     isChecked
-                      ? 'border-emerald-400 bg-emerald-400 text-zinc-950'
-                      : 'border-white/25 bg-transparent'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
+                      : 'border-slate-300 bg-white'
                   }`}
                 >
                   {isChecked ? <Check size={13} weight="bold" aria-hidden="true" /> : null}
@@ -74,24 +73,24 @@ export function ReadinessCheck() {
         <motion.div
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3.5"
+          className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5"
         >
-          <span className="text-[0.84rem] font-medium text-emerald-200">
-            You meet every baseline requirement.
+          <span className="text-[0.84rem] font-medium text-emerald-900">
+            All set—you meet the baseline requirements.
           </span>
           <a
             href={FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-3.5 py-1.5 text-[0.8rem] font-semibold text-zinc-950 hover:bg-white"
+            className="inline-flex items-center gap-1 rounded-lg bg-slate-950 px-3.5 py-1.5 text-[0.8rem] font-semibold text-white hover:bg-blue-600"
           >
-            <span>Apply now</span>
+            <span>Open Form</span>
             <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
           </a>
         </motion.div>
       ) : (
-        <p className="mt-4 text-[0.78rem] text-zinc-500">
-          Tap each requirement above to verify your readiness before opening the form.
+        <p className="mt-4 text-[0.78rem] text-slate-500">
+          Tap each requirement above to verify before registering.
         </p>
       )}
     </div>
