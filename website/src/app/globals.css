@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+:root {
+  --paper: #111110;
+  --surface: #181816;
+  --ink: #f2efe9;
+  --muted: #aba69d;
+  --rule: rgba(242, 239, 233, 0.14);
+  --accent: #2e6f56;
 }
 
 html {
@@ -11,29 +19,400 @@ html {
 }
 
 body {
-  background-color: #09090b;
-  color: #f4f4f5;
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: #34a87a;
-  color: #09090b;
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
-section[id] {
-  scroll-margin-top: 84px;
+[id] {
+  scroll-margin-top: 2rem;
 }
 
-.studio-ambient {
-  background: radial-gradient(
-    ellipse 60% 42% at 72% 14%,
-    rgba(52, 168, 122, 0.08),
-    rgba(9, 9, 11, 0) 70%
+/* Salon Opening Composition (Taste Skill 2.6) */
+.ts-salon {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 5.5rem);
+  min-block-size: min(96svh, 78vw);
+  padding: var(--space);
+  gap: clamp(0.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 5fr 1fr 4fr 2fr;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "menu . other other"
+    "work . other other"
+    "work . title title"
+    "work . context context";
+}
+
+.ts-salon > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+:where(.ts-salon :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.ts-salon > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-self: start;
+  align-self: start;
+  gap: 0.55rem 1.35rem;
+  font-size: clamp(0.95rem, 0.85rem + 0.25vw, 1.125rem);
+  font-weight: 470;
+  line-height: 1.3;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+.ts-salon > .menu a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+  transition: color 180ms ease;
+}
+
+.ts-salon > .menu a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.ts-salon > .menu > [rel~="home"] {
+  color: var(--ink);
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.35rem);
+  font-weight: 680;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.ts-salon > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(2rem, 4.6vw, 4.6rem);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  align-self: end;
+  color: var(--ink);
+}
+
+.ts-salon > .context {
+  grid-area: context;
+  font-size: clamp(1.02rem, 1.15vw, 1.25rem);
+  max-inline-size: 42ch;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  align-self: start;
+  color: var(--muted);
+}
+
+.ts-salon > .other {
+  grid-area: other;
+  align-self: start;
+  justify-self: end;
+  padding-inline-end: 6%;
+}
+
+.ts-salon > .work {
+  grid-area: work;
+  align-self: end;
+}
+
+.ts-salon > .work img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: min(68svh, 52vw);
+  object-fit: cover;
+}
+
+.ts-salon > .other img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: min(42svh, 30vw);
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .ts-salon {
+    grid-template-columns: minmax(0, 5.4fr) minmax(0, 4.6fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "menu menu"
+      "title other"
+      "context context"
+      "work work";
+    min-block-size: auto;
+    padding-block: 1.5rem 2.5rem;
+    gap: 1.1rem;
+  }
+
+  .ts-salon > .menu {
+    flex-direction: row;
+    justify-self: stretch;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .ts-salon > .menu > [rel~="home"] {
+    margin-bottom: 0;
+    margin-inline-end: auto;
+  }
+
+  .ts-salon > .title {
+    font-size: clamp(1.22rem, 4.7vw, 2.2rem);
+    line-height: 1.08;
+    align-self: center;
+  }
+
+  .ts-salon > .other {
+    padding-inline-end: 0;
+    align-self: center;
+  }
+
+  .ts-salon > .other img {
+    max-block-size: 30svh;
+  }
+
+  .ts-salon > .work img {
+    max-block-size: 56svh;
+  }
+}
+
+/* Editorial Story Flow (Taste Skill 2.6 Salon Pieces) */
+.ts-flow {
+  --side: clamp(1.25rem, 4vw, 5.5rem);
+  --gap: clamp(1rem, 1.8vw, 2.25rem);
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+}
+
+.ts-flow > * {
+  box-sizing: border-box;
+  display: grid;
+  padding-inline: var(--side);
+  gap: var(--gap);
+  align-items: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+
+.ts-flow > * > * {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.ts-flow > * > :is(.context, .second) {
+  max-inline-size: 46ch;
+  line-height: 1.55;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.05vw, 1.12rem);
+}
+
+.ts-flow > * > .heading {
+  font-size: clamp(1.5rem, 3vw, 3.15rem);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.ts-flow > * > .heading { grid-area: heading; }
+.ts-flow > * > .context { grid-area: context; }
+.ts-flow > * > .second { grid-area: second; }
+.ts-flow > * > .work { grid-area: work; }
+.ts-flow > * > .other { grid-area: other; }
+.ts-flow > * > .records { grid-area: records; }
+.ts-flow > * > .action { grid-area: action; }
+
+.ts-flow > .piece-2 {
+  margin-block-start: clamp(3.5rem, 7vw, 7.5rem);
+  grid-template-areas:
+    "work work work work work ."
+    ". . . heading heading heading";
+}
+
+.ts-flow > .piece-3 {
+  margin-block-start: clamp(2.5rem, 5vw, 5.5rem);
+  grid-template-areas:
+    ". work work work work ."
+    "context context context context . .";
+}
+
+.ts-flow > .piece-4 {
+  margin-block-start: clamp(3.5rem, 8vw, 8rem);
+  grid-template-areas:
+    "heading heading . work work work"
+    "action action . work work work";
+  align-items: start;
+}
+
+.ts-flow > .piece-5 {
+  margin-block-start: clamp(3.5rem, 8vw, 8rem);
+  grid-template-areas:
+    "work work work other other other"
+    ". context context second second .";
+}
+
+.ts-flow > .piece-6 {
+  margin-block-start: clamp(4rem, 9vw, 9.5rem);
+  grid-template-areas: "heading heading heading . context context";
+}
+
+.ts-flow > .piece-7 {
+  margin-block-start: clamp(3rem, 6vw, 6rem);
+  grid-template-areas:
+    ". . heading heading heading heading"
+    "records records records records records .";
+  align-items: start;
+}
+
+.ts-flow > .piece-8 {
+  margin-block-start: clamp(4rem, 9vw, 9.5rem);
+  grid-template-areas:
+    "work work . context context context"
+    "work work . action action action";
+}
+
+@media (width > 760px) {
+  .ts-flow > .piece-4 > .heading { align-self: end; }
+  .ts-flow > .piece-4 > .action { align-self: start; }
+  .ts-flow > .piece-8 > .context { align-self: end; }
+  .ts-flow > .piece-8 > .action { align-self: start; }
+}
+
+@media (max-width: 760px) {
+  .ts-flow > .piece-2 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "work work work work"
+      "heading heading heading heading";
+  }
+  .ts-flow > .piece-3 {
+    grid-template-columns: 1fr;
+    grid-template-areas: "work" "context";
+  }
+  .ts-flow > .piece-4 {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "work" "action";
+  }
+  .ts-flow > .piece-5 {
+    grid-template-columns: 1fr;
+    grid-template-areas: "work" "context" "other" "second";
+  }
+  .ts-flow > .piece-6 {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "context";
+  }
+  .ts-flow > .piece-7 {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "records";
+  }
+  .ts-flow > .piece-8 {
+    grid-template-columns: 1fr;
+    grid-template-areas: "work" "context" "action";
+  }
+}
+
+/* Chamfered Cut Button generated by Taste Skill 2.6 button.mjs */
+.ts-button {
+  --ts-fill: #2e6f56;
+  --ts-label: #ffffff;
+  display: inline-block;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 3.125em;
+  padding: 0.78em min(1.5em, 26px);
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ts-label);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+  font-weight: 590;
+  line-height: 1.28;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ts-button::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: var(--ts-fill);
+  clip-path: polygon(
+    0.65em 0,
+    100% 0,
+    100% calc(100% - 0.65em),
+    calc(100% - 0.65em) 100%,
+    0 100%,
+    0 0.65em
   );
 }
 
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+.ts-button:focus-visible {
+  outline: 2px solid #f2efe9;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ts-button::before {
+    transition:
+      transform 230ms cubic-bezier(0.23, 1, 0.32, 1),
+      clip-path 230ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 230ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-button:hover::before {
+    background: #378366;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 0.65em) 0,
+      100% 0.65em,
+      100% 100%,
+      0.65em 100%,
+      0 calc(100% - 0.65em)
+    );
+  }
+}
+
+.ts-button:active::before {
+  transition-duration: 90ms;
+  transform: scale(0.967);
 }
