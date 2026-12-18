@@ -19,28 +19,28 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Zevranta Technologies — AI Data & Evaluation Operations',
+  title: 'Zevranta Technologies — Human Evaluation & AI Data Operations',
   description:
-    'Zevranta Technologies recruits, trains, and coordinates human contributors for AI model evaluation, RLHF datasets, multimodal annotation, speech transcription, and technical QA.',
+    'Zevranta Technologies recruits, screens, and prepares contributors for AI model evaluation, RLHF datasets, multimodal annotation, speech transcription, and technical QA.',
   icons: {
     icon: '/assets/zevranta-mark.svg',
     apple: '/assets/zevranta-icon.png',
   },
   openGraph: {
-    title: 'Zevranta Technologies — AI Data & Evaluation Operations',
+    title: 'Zevranta Technologies — Human Evaluation & AI Data Operations',
     description:
-      'Human contributors and structured QA operations for AI evaluation, RLHF data, speech transcription, and software research.',
+      'Contributor teams and quality operations for AI model grading, RLHF data, speech transcription, and software review.',
     url: SITE_URL,
     siteName: 'Zevranta Technologies',
-    images: [{ url: '/assets/zevranta-logo-horizontal.png' }],
+    images: [{ url: '/images/hero-studio.jpg' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zevranta Technologies — AI Data & Evaluation Operations',
+    title: 'Zevranta Technologies — Human Evaluation & AI Data Operations',
     description:
-      'Human contributors and structured QA operations for AI evaluation, RLHF, multimodal labelling, and technical review.',
-    images: ['/assets/zevranta-logo-horizontal.png'],
+      'Human contributors and QA operations for AI evaluation, RLHF, speech, vision, and software tasks.',
+    images: ['/images/hero-studio.jpg'],
   },
 };
 

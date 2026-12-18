@@ -1,11 +1,8 @@
 interface BrandMarkProps {
   size?: number;
-  variant?: 'light' | 'dark';
 }
 
-export function BrandMark({ size = 32, variant = 'light' }: BrandMarkProps) {
-  const bgFill = variant === 'dark' ? '#1E293B' : '#0B1120';
-
+export function BrandMark({ size = 28 }: BrandMarkProps) {
   return (
     <svg
       width={size}
@@ -15,16 +12,15 @@ export function BrandMark({ size = 32, variant = 'light' }: BrandMarkProps) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="32" height="32" rx="8" fill={bgFill} />
+      <rect width="32" height="32" rx="7" fill="#18181B" stroke="rgba(255,255,255,0.14)" />
       <path
-        d="M8 10H24L13 22H24"
-        stroke="#FFFFFF"
-        strokeWidth="2.4"
+        d="M8.5 10.5H23.5L13 21.5H23.5"
+        stroke="#FAFAFA"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="22.5" cy="10" r="2.2" fill="#10B981" />
-      {variant === 'light' ? <circle cx="9.5" cy="22" r="2.2" fill="#3B82F6" /> : null}
+      <circle cx="22.5" cy="10.5" r="2" fill="#3B82F6" />
     </svg>
   );
 }

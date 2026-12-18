@@ -9,219 +9,142 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: readonly NavLink[] = [
-  { href: '#work', label: 'What We Do' },
-  { href: '#process', label: 'How It Works' },
-  { href: '#focus', label: 'Roadmap' },
-  { href: '#apply', label: 'Contributors' },
+  { href: '#services', label: 'Services' },
+  { href: '#operations', label: 'Operations' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#apply', label: 'Join' },
 ];
 
-export type WorkstreamKey = 'llm' | 'eval' | 'media' | 'code';
+export type TrackKey = 'eval' | 'annotation' | 'multimodal' | 'engineering';
 
-export interface WorkstreamSpec {
-  key: WorkstreamKey;
-  label: string;
-  heading: string;
-  summary: string;
-  rows: readonly { item: string; detail: string }[];
+export interface WorkTrack {
+  key: TrackKey;
+  title: string;
+  shortDesc: string;
+  sampleLabel: string;
+  samplePrompt: string;
+  checks: readonly { label: string; value: string }[];
+  languages: string;
 }
 
-export const WORKSTREAM_SPECS: readonly WorkstreamSpec[] = [
-  {
-    key: 'llm',
-    label: 'RLHF & SFT',
-    heading: 'Preference ranking & training sets',
-    summary:
-      'Trained contributors write clear reference prompts, rank side-by-side model answers, and flag factual or policy errors against written rubrics.',
-    rows: [
-      { item: 'Side-by-side comparisons', detail: 'Ranked judgments with short written rationales' },
-      { item: 'Supervised fine-tuning', detail: 'Original prompts and step-by-step reference answers' },
-      { item: 'Safety & tone checks', detail: 'Policy review before release candidates ship' },
-    ],
-  },
+export const WORK_TRACKS: readonly WorkTrack[] = [
   {
     key: 'eval',
-    label: 'Model Eval',
-    heading: 'Factuality & instruction checks',
-    summary:
-      'Human reviewers test whether model outputs actually follow constraints, cite accurate information, and hold up across updates.',
-    rows: [
-      { item: 'Factuality verification', detail: 'Claim checking against trusted primary sources' },
-      { item: 'Rubric-based grading', detail: 'Consistent scoring across accuracy and completeness' },
-      { item: 'Regression audits', detail: 'Comparing new checkpoints against baseline runs' },
+    title: 'Model Evaluation & RLHF',
+    shortDesc: 'Side-by-side response grading, preference ranking, and SFT dataset writing.',
+    sampleLabel: 'Task Specimen · Preference Audit',
+    samplePrompt:
+      'Compare Model A vs Model B against a 6-point factuality, completeness, and safety rubric.',
+    checks: [
+      { label: 'Core work', value: 'A/B preference ranking & golden SFT completions' },
+      { label: 'Quality bar', value: 'Factual citations, constraint checks & written rationale' },
+      { label: 'Reviewers', value: 'Analytical writers & subject specialists' },
     ],
+    languages: 'English · Hindi · Regional',
   },
   {
-    key: 'media',
-    label: 'Audio & Vision',
-    heading: 'Speech, image & video labelling',
-    summary:
-      'Language and multimodal specialists handle speech recording, verbatim transcription, visual grading, and structured tagging.',
-    rows: [
-      { item: 'Speech & transcription', detail: 'Clean recordings and time-aligned ASR in English & Indian languages' },
-      { item: 'Image & video checks', detail: 'Prompt alignment, visual defects, and frame review' },
-      { item: 'Dataset taxonomy', detail: 'Entity, intent, and category labelling at volume' },
+    key: 'annotation',
+    title: 'Data Annotation & Benchmarking',
+    shortDesc: 'Taxonomy labelling, entity tagging, and pre-release QA test suites.',
+    sampleLabel: 'Task Specimen · Taxonomy & QA',
+    samplePrompt:
+      'Tag conversation intent, extract structured entities, and audit edge-case regression sets.',
+    checks: [
+      { label: 'Core work', value: 'Classification, entity extraction & sentiment tagging' },
+      { label: 'Quality bar', value: 'Inter-annotator agreement & spot-checked golden sets' },
+      { label: 'Reviewers', value: 'Detail-focused annotators & QA leads' },
     ],
+    languages: 'Multilingual & Domain Sets',
   },
   {
-    key: 'code',
-    label: 'Code & QA',
-    heading: 'Technical & software review',
-    summary:
-      'Developers and analytical reviewers check code outputs, reproduce edge-case bugs, and document technical reasoning tasks.',
-    rows: [
-      { item: 'Code output review', detail: 'Checking correctness, edge cases, and readability' },
-      { item: 'Debugging tasks', detail: 'Validating fixes across real repository scenarios' },
-      { item: 'Research synthesis', detail: 'Structured verification on domain-heavy topics' },
+    key: 'multimodal',
+    title: 'Vision, Audio & Speech',
+    shortDesc: 'Image/video assessment, voice recording, and verbatim ASR transcription.',
+    sampleLabel: 'Task Specimen · Multimodal Review',
+    samplePrompt:
+      'Verify visual grounding across generated frames or deliver time-aligned verbatim audio transcripts.',
+    checks: [
+      { label: 'Core work', value: 'Speech collection, speaker labelling & frame grading' },
+      { label: 'Quality bar', value: 'Clean audio setup & exact timestamp alignment' },
+      { label: 'Reviewers', value: 'Bilingual speakers (English, Hindi, Tamil, Bengali, Marathi+)' },
     ],
+    languages: 'English & Indian Languages',
+  },
+  {
+    key: 'engineering',
+    title: 'Software & Technical Research',
+    shortDesc: 'Code-generation verification, debugging reviews, and structured technical tasks.',
+    sampleLabel: 'Task Specimen · Code Verification',
+    samplePrompt:
+      'Inspect generated patches, test failing edge cases locally, and explain logic flaws clearly.',
+    checks: [
+      { label: 'Core work', value: 'Bug reproduction, code quality checks & STEM reasoning' },
+      { label: 'Quality bar', value: 'Executable test cases & clean technical explanations' },
+      { label: 'Reviewers', value: 'Software developers & CS/STEM graduates' },
+    ],
+    languages: 'Python · TypeScript · Java · C++',
   },
 ];
 
-export type PracticeCategory = 'all' | 'text' | 'multimodal' | 'technical';
-
-export const PRACTICE_FILTERS: readonly { key: PracticeCategory; label: string }[] = [
-  { key: 'all', label: 'All areas (7)' },
-  { key: 'text', label: 'Evaluation & RLHF' },
-  { key: 'multimodal', label: 'Vision & Speech' },
-  { key: 'technical', label: 'QA & Software' },
+export const ALL_DOMAINS: readonly { num: string; name: string }[] = [
+  { num: '01', name: 'AI Model Evaluation & Response Assessment' },
+  { num: '02', name: 'RLHF & Supervised Fine-Tuning (SFT)' },
+  { num: '03', name: 'Data Annotation & Labelling' },
+  { num: '04', name: 'Image & Video Evaluation' },
+  { num: '05', name: 'Audio Recording & Transcription' },
+  { num: '06', name: 'AI Quality Assurance & Benchmarking' },
+  { num: '07', name: 'Software & AI Research Tasks' },
 ];
 
-export interface PracticeArea {
-  num: string;
-  group: string;
-  category: Exclude<PracticeCategory, 'all'>;
-  title: string;
-  description: string;
-}
-
-export const PRACTICE_AREAS: readonly PracticeArea[] = [
+export const WORKFLOW_STEPS: readonly { num: string; title: string; detail: string }[] = [
   {
     num: '01',
-    group: 'Evaluation',
-    category: 'text',
-    title: 'AI Model Evaluation & Response Assessment',
-    description:
-      'Side-by-side response ranking, rubric scoring, hallucination checks, and safety review for language models.',
+    title: 'Profile review',
+    detail: 'We review education, language fluency, skills, hardware, and daily hours.',
   },
   {
     num: '02',
-    group: 'Training Data',
-    category: 'text',
-    title: 'RLHF & Supervised Fine-Tuning',
-    description:
-      'Prompt authoring, multi-turn preference comparisons, golden completions, and clear reasoning traces.',
+    title: 'Guided onboarding',
+    detail: 'Shortlisted applicants receive clear instructions and referral links for active platforms.',
   },
   {
     num: '03',
-    group: 'Labelling',
-    category: 'text',
-    title: 'Data Annotation & Classification',
-    description:
-      'Entity extraction, intent tagging, sentiment labelling, and custom dataset cleanup checked for inter-reviewer agreement.',
+    title: 'Verification & tests',
+    detail: 'Contributors complete their own ID, tax, bank details, and platform qualification checks.',
   },
   {
     num: '04',
-    group: 'Vision',
-    category: 'multimodal',
-    title: 'Image & Video Evaluation',
-    description:
-      'Frame-by-frame visual checks, prompt-to-output alignment grading, realism checks, and visual grounding.',
-  },
-  {
-    num: '05',
-    group: 'Speech & ASR',
-    category: 'multimodal',
-    title: 'Audio Recording & Transcription',
-    description:
-      'Clean voice collection, verbatim and time-stamped transcription, speaker labelling, and multilingual checks across English and Indian languages.',
-  },
-  {
-    num: '06',
-    group: 'Quality',
-    category: 'technical',
-    title: 'AI Quality Assurance & Benchmarking',
-    description:
-      'Structured test cases, edge-case probing, and human benchmark audits before model launches.',
-  },
-  {
-    num: '07',
-    group: 'Engineering',
-    category: 'technical',
-    title: 'Software & Technical Research Tasks',
-    description:
-      'Code review, debugging validation, technical writing checks, and domain research handled by vetted engineers.',
+    title: 'Calibration & QA',
+    detail: 'Pilot batches and ongoing feedback help contributors maintain steady task quality.',
   },
 ];
 
-export const PROCESS_STAGES: readonly { step: string; title: string; copy: string }[] = [
+export const FAQ_ITEMS: readonly { q: string; a: string }[] = [
   {
-    step: 'Step 1',
-    title: 'Clear task guidelines',
-    copy: 'Every project starts with written rules, edge-case examples, and concrete pass/fail rubrics.',
+    q: 'What does Zevranta Technologies do?',
+    a: 'We recruit, screen, and support human contributors working on AI evaluation, data annotation, audio transcription, visual review, and software QA across partner platforms and direct projects.',
   },
   {
-    step: 'Step 2',
-    title: 'Candidate screening',
-    copy: 'We review language fluency, domain fit, computer setup, and availability before onboarding.',
+    q: 'Is there any registration fee or upfront charge?',
+    a: 'No. Applying to join Zevranta’s contributor network is completely free. We never charge candidates for registration, referrals, or assessments.',
   },
   {
-    step: 'Step 3',
-    title: 'Guided onboarding',
-    copy: 'Contributors complete platform registration, independent ID verification, and qualification tests.',
+    q: 'Do I create and own my own platform accounts?',
+    a: 'Yes. Contributors register independently with their own email and phone number, complete genuine identity and banking verification personally, and manage their own accounts.',
   },
   {
-    step: 'Step 4',
-    title: 'Pilot & calibration',
-    copy: 'Small test batches align reviewers on edge cases before full task volume begins.',
+    q: 'What hardware and qualifications are needed?',
+    a: 'Applicants must be 18 or older with a laptop or desktop computer, reliable internet, valid government ID, and a personal bank account. Specific language or coding skills are matched per project.',
   },
   {
-    step: 'Step 5',
-    title: 'Spot audits & review',
-    copy: 'Ongoing agreement checks and targeted feedback keep error rates low across active batches.',
-  },
-  {
-    step: 'Step 6',
-    title: 'Flexible scaling',
-    copy: 'Add capacity across new languages, technical specialties, or multimodal queues as demand shifts.',
+    q: 'How long does it take to hear back after applying?',
+    a: 'We review new submissions on a rolling basis as project seats open and reach out via WhatsApp or email when your profile matches an active workstream.',
   },
 ];
 
-export const EXPANSION_COLUMNS: readonly {
-  stage: string;
-  title: string;
-  points: readonly string[];
-}[] = [
-  {
-    stage: 'Current Focus',
-    title: 'Multi-platform contributor cohorts',
-    points: [
-      'Onboarding qualified evaluators onto active AI data platforms',
-      'Running RLHF ranking, SFT writing, and benchmark QA workflows',
-      'Helping new contributors clear qualification assessments cleanly',
-    ],
-  },
-  {
-    stage: 'Growing Next',
-    title: 'Regional languages & technical pods',
-    points: [
-      'Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi, and English audio/text teams',
-      'Focused cohorts for STEM graduates and working software developers',
-      'Dedicated image and video review groups',
-    ],
-  },
-  {
-    stage: 'Long Term',
-    title: 'Direct client & lab operations',
-    points: [
-      'Managed evaluation teams tailored to specific model stacks',
-      'Consistent workstreams spanning multiple client releases',
-      'Ongoing domain red-teaming and reliability audits',
-    ],
-  },
-];
-
-export const CONTRIBUTOR_CHECKS: readonly { label: string; value: string }[] = [
-  { label: 'Age & ID', value: '18+ with valid government ID' },
-  { label: 'Hardware', value: 'Laptop or desktop + stable internet' },
-  { label: 'Payouts', value: 'Personal bank account in your name' },
-  { label: 'Registration', value: '3 short sections + optional PDF resume' },
+export const ELIGIBILITY_LIST: readonly string[] = [
+  '18+ years old with valid government ID',
+  'Access to a laptop or desktop computer',
+  'Stable internet connection',
+  'Personal bank account in your own name',
 ];

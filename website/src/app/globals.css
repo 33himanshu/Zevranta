@@ -7,20 +7,29 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background-color: #faf9f6;
-  color: #141518;
+  background-color: #09090b;
+  color: #fafafa;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: #141518;
-  color: #faf9f6;
+  background-color: #3b82f6;
+  color: #ffffff;
 }
 
 section[id] {
   scroll-margin-top: 84px;
+}
+
+.studio-glow {
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    rgba(59, 130, 246, 0.14),
+    rgba(9, 9, 11, 0) 70%
+  );
 }
