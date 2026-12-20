@@ -7,7 +7,7 @@ import { FORM_URL } from '@/data/zevranta';
 export const metadata: Metadata = {
   title: 'Contributor Policy — Zevranta Technologies',
   description:
-    'Operational principles, account ownership rules, and data privacy standards for Zevranta Technologies contributors.',
+    'Operational principles, onboarding standards, and data privacy guidelines for Zevranta Technologies contributors.',
 };
 
 const POLICY_POINTS = [
@@ -18,16 +18,11 @@ const POLICY_POINTS = [
   },
   {
     num: '02',
-    title: 'Independent account ownership',
-    body: 'Every contributor creates their own platform account with their personal email address and phone number, completes live ID checks themselves, and adds their own bank account for direct payouts.',
-  },
-  {
-    num: '03',
     title: 'Work honesty and confidentiality',
     body: 'Assessments and project submissions must be completed personally without bots, false documents, account sharing, or sharing confidential client task guidelines outside the platform.',
   },
   {
-    num: '04',
+    num: '03',
     title: 'Zero fees and screening privacy',
     body: 'Application and onboarding support are free. Initial screening collects contact, city, skills, language, hardware, and availability details only—never banking passwords, OTPs, or sensitive tax numbers.',
   },
@@ -57,8 +52,8 @@ export default function PolicyPage() {
           Contributor onboarding and data policy
         </h1>
         <p className="mt-4 max-w-[56ch] text-[0.98rem] leading-relaxed text-zinc-400">
-          Practical rules covering recruitment, personal verification, account ownership, and
-          applicant privacy at Zevranta Technologies.
+          Practical rules covering recruitment, onboarding, and applicant privacy at Zevranta
+          Technologies.
         </p>
 
         <div className="mt-12 divide-y divide-white/[0.08] border-y border-white/[0.08]">

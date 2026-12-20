@@ -101,7 +101,7 @@ export default function HomePage() {
             <div className="mt-16 border-t border-white/[0.08] pt-7">
               <p className="text-[0.8rem] text-zinc-500">
                 Built for <span className="text-zinc-300">Zero Upfront Fees</span>,{' '}
-                <span className="text-zinc-300">Direct Account Ownership</span> &amp;{' '}
+                <span className="text-zinc-300">Guided Training</span> &amp;{' '}
                 <span className="text-zinc-300">8+ Indic &amp; Global Languages</span>
               </p>
             </div>
@@ -225,8 +225,8 @@ export default function HomePage() {
                 Check your readiness and common questions.
               </h2>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-zinc-400">
-                Verify your equipment, ID, and personal bank account status below, then review key
-                details about how Zevranta operates.
+                Verify your baseline setup below, then review key details about how Zevranta
+                operates.
               </p>
 
               <ReadinessCheck />

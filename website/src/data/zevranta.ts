@@ -118,9 +118,9 @@ export const AUDIENCE_DATA: Record<AudienceTab, AudienceContent> = {
       'Join a structured network working on flexible remote AI evaluation, language transcription, visual grading, and software review tasks—with transparent onboarding and zero fees.',
     highlights: [
       {
-        title: 'Direct account ownership',
+        title: 'Structured onboarding',
         detail:
-          'You register with your own email, phone, government ID, and personal bank account—keeping 100% control of your profile and payouts.',
+          'We provide guided training, clear written instructions, and coordinator support from initial screening through project readiness.',
       },
       {
         title: 'Guided qualification prep',
@@ -260,7 +260,6 @@ export const ELIGIBILITY_LIST: readonly { id: string; label: string }[] = [
   { id: 'age', label: '18+ years old with valid government photo ID' },
   { id: 'device', label: 'Access to a working laptop or desktop computer' },
   { id: 'net', label: 'Stable home or workspace internet connection' },
-  { id: 'bank', label: 'Personal bank account in your own name' },
 ];
 
 export const FAQ_ITEMS: readonly { q: string; a: string }[] = [
@@ -271,10 +270,6 @@ export const FAQ_ITEMS: readonly { q: string; a: string }[] = [
   {
     q: 'Is there any fee to register or get referred?',
     a: 'No. Applying to Zevranta is completely free. We never charge registration fees, training charges, or security deposits.',
-  },
-  {
-    q: 'Do I own my contributor account and earnings?',
-    a: 'Yes. Contributors register independently using their own email and phone number, complete ID and bank verification personally, and receive payouts directly.',
   },
   {
     q: 'Do I need prior AI annotation experience?',
