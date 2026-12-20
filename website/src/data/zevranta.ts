@@ -246,8 +246,8 @@ export const ONBOARDING_STEPS: readonly { num: string; title: string; detail: st
   },
   {
     num: '03',
-    title: 'Independent verification',
-    detail: 'Create your own platform account and complete ID, tax, and bank details personally.',
+    title: 'Guided training & prep',
+    detail: 'We provide structured training, clear SOPs, and rubric walkthroughs to get you ready for assessments.',
   },
   {
     num: '04',
