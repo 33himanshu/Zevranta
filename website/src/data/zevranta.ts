@@ -86,15 +86,15 @@ export const WORKBENCH_TASKS: readonly WorkbenchTask[] = [
       'Verify whether the pagination cursor helper handles duplicate timestamps safely.',
     optionA: {
       label: 'Patch A',
-      text: 'Filters items where `createdAt > lastCursor` without secondary ID sorting.',
+      text: 'Filters items where createdAt > lastCursor without a secondary ID tie-breaker.',
       pass: false,
       note: 'Silently drops rows that share the same millisecond timestamp.',
     },
     optionB: {
       label: 'Patch B',
-      text: 'Orders by `(createdAt, id)` and tests tie-breaker pagination with equal timestamps.',
+      text: 'Orders deterministically by (createdAt, id) and verifies equal-timestamp pagination.',
       pass: true,
-      note: 'Deterministic cursor ordering verified with an edge-case test.',
+      note: 'Cursor ordering verified with an equal-timestamp edge-case test.',
     },
     tag: 'Python · TypeScript · Java',
   },
@@ -107,6 +107,8 @@ export interface AudienceContent {
   description: string;
   highlights: readonly { title: string; detail: string }[];
   ctaLabel: string;
+  ctaHref: string;
+  ctaExternal: boolean;
 }
 
 export const AUDIENCE_DATA: Record<AudienceTab, AudienceContent> = {
@@ -137,6 +139,8 @@ export const AUDIENCE_DATA: Record<AudienceTab, AudienceContent> = {
       },
     ],
     ctaLabel: 'Apply as Contributor',
+    ctaHref: FORM_URL,
+    ctaExternal: true,
   },
   partners: {
     headline: 'Managed human intelligence pods built in India.',
@@ -164,7 +168,9 @@ export const AUDIENCE_DATA: Record<AudienceTab, AudienceContent> = {
           'Inter-annotator agreement checks and coordinator reviews keep annotation consistency high as queues scale.',
       },
     ],
-    ctaLabel: 'Register Interest',
+    ctaLabel: 'Explore Team Capabilities',
+    ctaHref: '#domains',
+    ctaExternal: false,
   },
 };
 

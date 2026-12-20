@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
+import { ArrowLeft, ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { BrandMark } from '@/components/BrandMark';
 import { FORM_URL } from '@/data/zevranta';
 
@@ -35,16 +35,16 @@ const POLICY_POINTS = [
 
 export default function PolicyPage() {
   return (
-    <div className="min-h-[100dvh] bg-white text-slate-950">
-      <header className="border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <div className="min-h-[100dvh] bg-black text-zinc-100">
+      <header className="border-b border-white/[0.08] bg-black/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center gap-2.5 text-slate-950">
-            <BrandMark size={26} />
-            <span className="text-[0.98rem] font-bold tracking-tight">Zevranta</span>
+          <Link href="/" className="inline-flex items-center gap-2.5 text-white">
+            <BrandMark size={26} variant="dark" />
+            <span className="text-[0.98rem] font-semibold tracking-tight">zevranta</span>
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-slate-600 hover:text-slate-950"
+            className="inline-flex items-center gap-1.5 text-[0.86rem] font-medium text-zinc-400 hover:text-white"
           >
             <ArrowLeft size={15} weight="regular" aria-hidden="true" />
             <span>Back to home</span>
@@ -53,23 +53,23 @@ export default function PolicyPage() {
       </header>
 
       <main id="main-content" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <h1 className="text-balance text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.08] tracking-tight text-slate-950">
+        <h1 className="text-balance text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em] text-white">
           Contributor onboarding and data policy
         </h1>
-        <p className="mt-4 max-w-[56ch] text-[1rem] leading-relaxed text-slate-600">
+        <p className="mt-4 max-w-[56ch] text-[0.98rem] leading-relaxed text-zinc-400">
           Practical rules covering recruitment, personal verification, account ownership, and
           applicant privacy at Zevranta Technologies.
         </p>
 
-        <div className="mt-12 divide-y divide-slate-200 border-y border-slate-200">
+        <div className="mt-12 divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {POLICY_POINTS.map((item) => (
             <section key={item.num} className="grid grid-cols-1 gap-4 py-8 sm:grid-cols-[64px_1fr]">
-              <span className="font-mono text-[0.82rem] font-semibold text-blue-600">
+              <span className="font-mono text-[0.82rem] font-semibold text-violet-400">
                 {item.num}
               </span>
               <div>
-                <h2 className="text-[1.08rem] font-semibold text-slate-950">{item.title}</h2>
-                <p className="mt-2 max-w-[62ch] text-[0.94rem] leading-relaxed text-slate-600">
+                <h2 className="text-[1.06rem] font-semibold text-white">{item.title}</h2>
+                <p className="mt-2 max-w-[62ch] text-[0.92rem] leading-relaxed text-zinc-400">
                   {item.body}
                 </p>
               </div>
@@ -80,7 +80,7 @@ export default function PolicyPage() {
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[0.9rem] font-medium text-slate-700 hover:text-slate-950"
+            className="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-zinc-400 hover:text-white"
           >
             <ArrowLeft size={16} weight="regular" aria-hidden="true" />
             <span>Return to Zevranta home</span>
@@ -90,10 +90,10 @@ export default function PolicyPage() {
             href={FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-[0.88rem] font-semibold text-white transition-all hover:bg-blue-700 active:scale-[0.98]"
+            className="scale-btn-primary inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[0.86rem] font-medium text-white transition-all active:scale-[0.98]"
           >
             <span>Open Registration Form</span>
-            <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
+            <ArrowRight size={14} weight="bold" aria-hidden="true" />
           </a>
         </div>
       </main>

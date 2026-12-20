@@ -9,7 +9,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]">
+    <div className="scale-panel divide-y divide-white/[0.08] rounded-2xl">
       {FAQ_ITEMS.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -20,13 +20,13 @@ export function FaqSection() {
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
             >
-              <span className="text-[0.96rem] font-semibold text-slate-950">{item.q}</span>
+              <span className="text-[0.95rem] font-medium text-white">{item.q}</span>
               <CaretDown
                 size={16}
                 weight="regular"
                 aria-hidden="true"
-                className={`shrink-0 text-slate-500 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180 text-blue-600' : ''
+                className={`shrink-0 text-zinc-500 transition-transform duration-200 ${
+                  isOpen ? 'rotate-180 text-violet-400' : ''
                 }`}
               />
             </button>
@@ -39,7 +39,7 @@ export function FaqSection() {
                   transition={{ duration: 0.22, ease: 'easeOut' }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-5 pr-6 text-[0.9rem] leading-relaxed text-slate-600">{item.a}</p>
+                  <p className="pb-5 pr-6 text-[0.88rem] leading-relaxed text-zinc-400">{item.a}</p>
                 </motion.div>
               ) : null}
             </AnimatePresence>

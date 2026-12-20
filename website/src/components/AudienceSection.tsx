@@ -1,9 +1,9 @@
 'use client';
 
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle } from '@phosphor-icons/react';
+import { ArrowRight, CheckCircle } from '@phosphor-icons/react';
 import { useState } from 'react';
-import { AUDIENCE_DATA, FORM_URL, type AudienceTab } from '@/data/zevranta';
+import { AUDIENCE_DATA, type AudienceTab } from '@/data/zevranta';
 
 export function AudienceSection() {
   const [tab, setTab] = useState<AudienceTab>('contributors');
@@ -12,17 +12,17 @@ export function AudienceSection() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="space-y-10">
-        {/* Clean Pill Switcher */}
+        {/* Dark Segmented Switcher */}
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-[58ch]">
-            <h2 className="text-balance break-words text-[clamp(1.7rem,3.2vw,2.5rem)] font-bold leading-[1.12] tracking-tight text-slate-950">
+            <h2 className="text-balance break-words text-[clamp(1.75rem,3.3vw,2.6rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
               {current.headline}
             </h2>
-            <p className="mt-3 text-[1rem] leading-relaxed text-slate-600">{current.description}</p>
+            <p className="mt-3 text-[0.98rem] leading-relaxed text-zinc-400">{current.description}</p>
           </div>
 
           <div
-            className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1"
+            className="inline-flex rounded-lg border border-white/10 bg-white/[0.03] p-1"
             role="tablist"
             aria-label="Audience view"
           >
@@ -35,15 +35,15 @@ export function AudienceSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setTab(key)}
-                  className={`relative min-h-[38px] cursor-pointer rounded-lg px-4 py-2 text-[0.86rem] font-semibold transition-colors ${
-                    active ? 'text-slate-950' : 'text-slate-600 hover:text-slate-950'
+                  className={`relative min-h-[36px] cursor-pointer rounded-md px-4 py-1.5 text-[0.84rem] font-medium transition-colors ${
+                    active ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
                   {active ? (
                     <motion.span
                       layoutId="audience-pill"
-                      transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-                      className="absolute inset-0 rounded-lg bg-white shadow-xs"
+                      transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+                      className="absolute inset-0 rounded-md border border-violet-400/40 bg-violet-500/20"
                     />
                   ) : null}
                   <span className="relative z-10">
@@ -67,18 +67,18 @@ export function AudienceSection() {
             {current.highlights.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_14px_30px_-14px_rgba(37,99,235,0.16)]"
+                className="scale-panel rounded-2xl p-6 transition-all hover:-translate-y-0.5 hover:border-violet-400/35"
               >
                 <div className="flex items-center gap-2.5">
                   <CheckCircle
-                    size={20}
+                    size={19}
                     weight="fill"
-                    className="shrink-0 text-emerald-600"
+                    className="shrink-0 text-violet-400"
                     aria-hidden="true"
                   />
-                  <h3 className="text-[1.04rem] font-semibold text-slate-950">{item.title}</h3>
+                  <h3 className="text-[1.02rem] font-semibold text-white">{item.title}</h3>
                 </div>
-                <p className="mt-2.5 pl-7 text-[0.92rem] leading-relaxed text-slate-600">
+                <p className="mt-2.5 pl-7 text-[0.9rem] leading-relaxed text-zinc-400">
                   {item.detail}
                 </p>
               </div>
@@ -87,15 +87,25 @@ export function AudienceSection() {
         </AnimatePresence>
 
         <div>
-          <a
-            href={FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-[0.92rem] font-semibold text-white transition-all hover:bg-blue-700 active:scale-[0.98]"
-          >
-            <span>{current.ctaLabel}</span>
-            <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
-          </a>
+          {current.ctaExternal ? (
+            <a
+              href={current.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="scale-btn-primary inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[0.9rem] font-medium text-white transition-all active:scale-[0.98]"
+            >
+              <span>{current.ctaLabel}</span>
+              <ArrowRight size={15} weight="bold" aria-hidden="true" />
+            </a>
+          ) : (
+            <a
+              href={current.ctaHref}
+              className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.05] px-5 py-2.5 text-[0.9rem] font-medium text-white transition-all hover:border-violet-400/50 hover:bg-white/[0.09] active:scale-[0.98]"
+            >
+              <span>{current.ctaLabel}</span>
+              <ArrowRight size={15} weight="bold" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </MotionConfig>
